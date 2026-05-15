@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akash Admin Panel</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+padding:20px;
+background:black;
+font-family:Poppins,sans-serif;
+color:white;
+}
+
+.login{
+max-width:400px;
+margin:100px auto;
+background:rgba(255,255,255,0.05);
+padding:30px;
+border-radius:25px;
+box-shadow:0 0 30px rgba(0,170,255,0.3);
+}
+
+input{
+width:100%;
+padding:14px;
+margin-top:15px;
+border:none;
+outline:none;
+border-radius:12px;
+background:rgba(255,255,255,0.08);
+color:white;
+}
+
+button{
+width:100%;
+padding:14px;
+margin-top:15px;
+border:none;
+border-radius:12px;
+background:linear-gradient(90deg,#00a2ff,#0044ff);
+color:white;
+font-weight:600;
+cursor:pointer;
+}
+
+.title{
+font-size:30px;
+font-weight:700;
+color:#00bfff;
+text-align:center;
+margin-bottom:20px;
+text-shadow:0 0 20px #00bfff;
+}
+
+#panel{
+display:none;
+}
+
+.card{
+background:rgba(255,255,255,0.05);
+padding:20px;
+border-radius:20px;
+margin-bottom:20px;
+box-shadow:0 0 20px rgba(0,170,255,0.2);
+}
+
+.label{
+color:#00bfff;
+font-weight:600;
+}
+</style>
+</head>
+<body>
+
+<div class="login" id="loginBox">
+<div class="title">ADMIN LOGIN</div>
+
+<input type="text" id="adminUser" placeholder="Admin Username">
+<input type="password" id="adminPass" placeholder="Admin Password">
+
+<button onclick="loginAdmin()">Open Admin Panel</button>
+</div>
+
+<div id="panel">
+<div class="title">AKASH ADMIN PANEL</div>
+<div id="data"></div>
+</div>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-app.js";
+
+import {
+getFirestore,
+collection,
+getDocs
+}
+from "https://www.gstatic.com/firebasejs/12.13.0/firebase-firestore.js";
+
+const firebaseConfig = {
+apiKey: "AIzaSyBF3Jogmn2E-jRY6lIF9yR5qHURU9xhak8",
+authDomain: "akash-65165.firebaseapp.com",
+projectId: "akash-65165",
+storageBucket: "akash-65165.firebasestorage.app",
+messagingSenderId: "62675604922",
+appId: "1:62675604922:web:7ec9bd6567c7a0c7d93983"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+window.loginAdmin = async function(){
+
+let user = document.getElementById("adminUser").value;
+let pass = document.getElementById("adminPass").value;
+
+if(user === "Babar" && pass === "1212"){
+
+ document.getElementById("loginBox").style.display = "none";
+ document.getElementById("panel").style.display = "block";
+
+ const querySnapshot = await getDocs(collection(db, "loginRequests"));
+
+ let output = "";
+
+ querySnapshot.forEach((doc) => {
+
+ const data = doc.data();
+
+ output += `
+ <div class="card">
+ <div><span class="label">Username:</span> ${data.username}</div>
+ <br>
+ <div><span class="label">Password:</span> ${data.password}</div>
+ <br>
+ <div><span class="label">Time:</span> ${data.time}</div>
+ </div>
+ `;
+
+ });
+
+ document.getElementById("data").innerHTML = output;
+
+}else{
+ alert("Wrong Admin Login");
+}
+
+}
+
+</script>
+
+</body>
+</html>
